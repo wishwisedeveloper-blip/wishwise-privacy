@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - WishWise</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E9 50%, #FFF5F5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #E85A71;
+            margin-top: 12px;
+        }
+
+        h2 {
+            color: #1f2937;
+            font-size: 22px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .warning-box h3 {
+            color: #92400e;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-box ul {
+            color: #78350f;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        .warning-box li {
+            margin: 4px 0;
+        }
+
+        .info-text {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        label {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #FFD1D9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #E85A71;
+        }
+
+        button {
+            background: linear-gradient(135deg, #E85A71 0%, #D64560 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(232, 90, 113, 0.3);
+        }
+
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #E85A71;
+            text-decoration: none;
+        }
+
+        .alternative {
+            background: #FFF5F5;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #FFE4E9;
+        }
+
+        .alternative p {
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .alternative strong {
+            color: #E85A71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="icon.png" alt="WishWise Logo">
+            <h1>WishWise</h1>
+        </div>
+
+        <h2>Delete Your Account</h2>
+
+        <p class="info-text">
+            We're sorry to see you go. Enter your email address below to request account deletion.
+        </p>
+
+        <div class="warning-box">
+            <h3>Warning: This action is permanent</h3>
+            <ul>
+                <li>Your account and profile will be deleted</li>
+                <li>All contacts and events will be removed</li>
+                <li>Generated wishes and images will be erased</li>
+                <li>Purchase history will be cleared</li>
+                <li>This cannot be undone</li>
+            </ul>
+        </div>
+
+        <form action="https://formspree.io/f/mnneerln" method="POST">
+            <div>
+                <label for="email">Account Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your WishWise account email"
+                    required
+                >
+            </div>
+
+            <input type="hidden" name="_subject" value="WishWise Account Deletion Request">
+
+            <button type="submit">Request Account Deletion</button>
+        </form>
+
+        <div class="alternative">
+            <p>You can also delete your account directly in the app:<br>
+            <strong>Settings &rarr; Delete Account</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>Your request will be processed within 48 hours.</p>
+        </div>
+    </div>
+</body>
+</html>
